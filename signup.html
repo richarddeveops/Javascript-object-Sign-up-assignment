@@ -24,29 +24,23 @@
                     <span class="art-image art-image--a"></span>
                     <span class="art-image art-image--b"></span>
                 </div>
-                <div class="art-tile art-stat art-stat--lime">
-                    <span class="art-image art-image--a"></span>
-                    <span class="art-image art-image--b"></span>
-                    <strong>01</strong>
-                    <span class="art-label">Daily Focus &amp; Sprints</span>
-                </div>
                 <div class="art-tile art-photo--two">
                     <span class="art-image art-image--a"></span>
                     <span class="art-image art-image--b"></span>
                 </div>
-                <div class="art-tile art-stat art-stat--olive">
+                <div class="art-tile art-photo--three">
                     <span class="art-image art-image--a"></span>
                     <span class="art-image art-image--b"></span>
-                    <strong>02</strong>
-                    <span class="art-label">Interactive Case Studies</span>
-                </div>
-                <div class="art-tile art-stat art-stat--lime">
-                    <span class="art-image art-image--a"></span>
-                    <span class="art-image art-image--b"></span>
-                    <strong>03</strong>
-                    <span class="art-label">Zero-Clutter Dark Studio</span>
                 </div>
                 <div class="art-tile art-photo--four">
+                    <span class="art-image art-image--a"></span>
+                    <span class="art-image art-image--b"></span>
+                </div>
+                <div class="art-tile art-photo--five">
+                    <span class="art-image art-image--a"></span>
+                    <span class="art-image art-image--b"></span>
+                </div>
+                <div class="art-tile art-photo--six">
                     <span class="art-image art-image--a"></span>
                     <span class="art-image art-image--b"></span>
                 </div>
@@ -95,7 +89,7 @@
                             <input id="email" name="email" type="email" placeholder="you@meridian.studio" autocomplete="email">
                         </div>
                         <div class="field">
-                            <label for="password">Password</label>
+                            <label class="password-label" for="password">Password<a class="forgot-link" href="#forgot-modal">Forgot password?</a></label>
                             <input id="password" name="password" type="password" placeholder="Create a password" autocomplete="current-password">
                         </div>
                     </div>
@@ -106,7 +100,10 @@
                     </form>
 
                     <div id="signupExtras" class="signup-extras">
-                        <div id="display" class="user-list" aria-live="polite"></div>
+                        <details class="saved-accounts-drawer">
+                            <summary>Manage Saved Accounts</summary>
+                            <div id="display" class="user-list" aria-live="polite"></div>
+                        </details>
                         <div class="social-signup" aria-label="Alternative signup options">
                             <div class="divider">Or continue with</div>
                             <div class="social-buttons">
@@ -147,6 +144,21 @@
             </div>
         </section>
     </main>
+    <div class="forgot-modal" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+        <a class="forgot-scrim" href="#" aria-label="Close password recovery"></a>
+        <section class="forgot-modal-card">
+            <a class="forgot-close" href="#" aria-label="Back to sign in">×</a>
+            <p class="panel-eyebrow">PERSONAL STUDIO &amp; SHOWCASE</p>
+            <h2 id="forgot-title">Reset your password</h2>
+            <p>Enter the email linked to your Meridian workspace.</p>
+            <label for="recovery-email">Email address</label>
+            <input id="recovery-email" type="email" placeholder="you@meridian.studio" autocomplete="email">
+            <input class="reset-confirm" type="checkbox" id="reset-sent">
+            <label class="submit-button reset-submit" for="reset-sent">Send reset link</label>
+            <p class="reset-confirmation">If an account matches that email, reset instructions are on their way.</p>
+            <a class="back-to-signin" href="#">Back to Sign In</a>
+        </section>
+    </div>
     <script src="app.js"></script>
     <script src="signin.js"></script>
 </body>
