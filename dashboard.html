@@ -3,9 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Page</title>
+    <meta name="theme-color" content="#0b1412">
+    <meta name="description" content="Discover the AetherBook Pro 14 from Nova Studio.">
+    <title>AetherBook Pro 14 — Nova Studio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="dashboard-page">
+    <header class="store-header">
+        <a class="store-brand" href="dashboard.html" aria-label="Nova Studio home">
+            <span class="store-brand-mark" aria-hidden="true">N</span>
+            <span>NOVA<span class="store-brand-light">STUDIO</span></span>
+        </a>
+        <nav class="store-nav" aria-label="Main navigation">
+            <a href="#discover" aria-current="page">Discover</a>
+            <a href="#specifications">Laptops</a>
+            <a href="#benefits">Our promise</a>
+        </nav>
+        <div class="store-actions">
+            <a class="account-link" href="index.html">Account <span aria-hidden="true">↗</span></a>
+            <a class="bag-link" href="#purchase">Bag <span>02</span></a>
+        </div>
+    </header>
+
+    <main class="store-main">
+        <div class="product-breadcrumb">
+            <a href="#discover">Store</a><span aria-hidden="true">/</span>
+            <a href="#specifications">Computers</a><span aria-hidden="true">/</span>
+            <span>AetherBook Pro 14</span>
+        </div>
+
+        <section class="product-hero" id="discover" aria-labelledby="product-title">
+            <div class="product-copy">
+                <p class="product-eyebrow"><span class="eyebrow-line"></span> AETHER SERIES <span>01 / 04</span></p>
+                <h1 id="product-title">Make room<br>for <em>what’s next.</em></h1>
+                <p class="product-name">AetherBook Pro 14</p>
+                <p class="product-description">A beautifully capable laptop for big ideas, late-night builds, and everything in between.</p>
+
+                <a class="spec-link" href="#specifications">Meet your next machine <span aria-hidden="true">↘</span></a>
+
+                <div class="product-highlights" id="specifications">
+                    <div><strong>M4</strong><span>Nova silicon</span></div>
+                    <div><strong>18h</strong><span>All-day battery</span></div>
+                    <div><strong>1.3kg</strong><span>Made to move</span></div>
+                </div>
+            </div>
+
+            <div class="product-gallery" aria-label="AetherBook Pro 14 photo gallery">
+                <div class="gallery-topline">
+                    <span><i class="status-dot" aria-hidden="true"></i> THE AETHERBOOK COLLECTION</span>
+                    <span>DESIGNED TO GO FURTHER</span>
+                </div>
+                <div class="gallery-stage">
+                    <span class="gallery-watermark" aria-hidden="true">AETHER</span>
+                    <img class="gallery-image gallery-image-one" src="https://picsum.photos/id/0/1200/900" alt="Laptop ready for a focused work session">
+                    <img class="gallery-image gallery-image-two" src="https://picsum.photos/id/1/1200/900" alt="Laptop and accessories arranged on a desk">
+                    <img class="gallery-image gallery-image-three" src="https://picsum.photos/id/2/1200/900" alt="Close view of a laptop workspace">
+                    <img class="gallery-image gallery-image-four" src="https://picsum.photos/id/3/1200/900" alt="Laptop in a bright, modern setting">
+                    <span class="gallery-count">01 <span>/</span> 04</span>
+                    <span class="gallery-caption">POWER, WITHOUT THE WEIGHT.</span>
+                </div>
+                <div class="gallery-footer">
+                    <span>Four perspectives. One remarkable machine.</span>
+                    <span class="gallery-arrows" aria-hidden="true">↗ &nbsp; ↘</span>
+                </div>
+            </div>
+
+            <aside class="purchase-card" id="purchase" aria-label="Configure your AetherBook">
+                <div class="purchase-heading">
+                    <div>
+                        <p class="product-eyebrow">YOUR NEXT EVERYDAY</p>
+                        <h2>Built for your kind of brilliant.</h2>
+                    </div>
+                    <span class="rating"><span aria-hidden="true">★</span> 4.9 <small>(248)</small></span>
+                </div>
+
+                <fieldset class="choice-group">
+                    <legend>Choose your size <span>Compare sizes</span></legend>
+                    <div class="size-options">
+                        <input type="radio" name="size" id="size-14" value="14-inch" checked>
+                        <label for="size-14"><strong>14″</strong><small>Light & agile</small></label>
+                        <input type="radio" name="size" id="size-16" value="16-inch">
+                        <label for="size-16"><strong>16″</strong><small>Room to create</small></label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="choice-group color-group">
+                    <legend>Finish <span>Graphite</span></legend>
+                    <div class="color-options">
+                        <input type="radio" name="finish" id="finish-graphite" value="graphite" checked>
+                        <label class="color-swatch swatch-graphite" for="finish-graphite" aria-label="Graphite"></label>
+                        <input type="radio" name="finish" id="finish-silver" value="silver">
+                        <label class="color-swatch swatch-silver" for="finish-silver" aria-label="Silver"></label>
+                        <input type="radio" name="finish" id="finish-forest" value="forest">
+                        <label class="color-swatch swatch-forest" for="finish-forest" aria-label="Forest"></label>
+                    </div>
+                </fieldset>
+
+                <div class="purchase-price">
+                    <span>Starting at</span>
+                    <strong>$1,499</strong>
+                    <small>or $124.92/mo. for 12 months</small>
+                </div>
+                <button class="buy-button" type="button">Add to bag <span aria-hidden="true">↗</span></button>
+                <p class="shipping-note"><span aria-hidden="true">✦</span> Free delivery & 30-day returns</p>
+            </aside>
+        </section>
+
+        <section class="benefit-strip" id="benefits" aria-label="Nova Studio customer benefits">
+            <div><span class="benefit-icon" aria-hidden="true">✳</span><p><strong>Thoughtful by design</strong><span>Every detail has a purpose.</span></p></div>
+            <div><span class="benefit-icon" aria-hidden="true">↗</span><p><strong>Free, fast delivery</strong><span>At your door in 2–4 days.</span></p></div>
+            <div><span class="benefit-icon" aria-hidden="true">◇</span><p><strong>Here when you need us</strong><span>Two years of Nova Care included.</span></p></div>
+        </section>
+
+        <footer class="store-footer">
+            <span>Good things happen when you make space.</span>
+            <a href="index.html">Your Nova account <span aria-hidden="true">↗</span></a>
+        </footer>
+    </main>
 </body>
 </html>
