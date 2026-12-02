@@ -28,10 +28,13 @@
         <input class="view-radio" type="radio" name="view" id="view-showcase">
 
         <header class="topbar">
-            <a class="brand" href="#overview" aria-label="Meridian home">
-                <span class="brand-star" aria-hidden="true">✦</span>
-                <span>Meridian</span>
-            </a>
+            <div class="brand-lockup">
+                <a class="brand" href="#overview" aria-label="Meridian home">
+                    <span class="brand-star" aria-hidden="true">✦</span>
+                    <span>Meridian</span>
+                </a>
+                <span class="studio-online"><i aria-hidden="true"></i>Studio Online</span>
+            </div>
 
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="#focus">Focus</a>
@@ -231,8 +234,18 @@
                         <span class="project-count"><strong>03</strong><span>FEATURED<br>PROJECTS</span></span>
                     </div>
 
+                    <input class="project-filter-radio" type="radio" name="project-filter" id="filter-all" checked>
+                    <input class="project-filter-radio" type="radio" name="project-filter" id="filter-design-systems">
+                    <input class="project-filter-radio" type="radio" name="project-filter" id="filter-web-apps">
+                    <input class="project-filter-radio" type="radio" name="project-filter" id="filter-data-visuals">
+                    <div class="project-filters" role="group" aria-label="Filter projects by category">
+                        <label for="filter-all">All Work</label>
+                        <label for="filter-design-systems">Design Systems</label>
+                        <label for="filter-web-apps">Web Apps</label>
+                        <label for="filter-data-visuals">Data Visuals</label>
+                    </div>
                     <div class="project-grid">
-                        <article class="project-card">
+                        <article class="project-card filter-design-systems filter-data-visuals">
                             <div class="project-flip-inner">
                                 <div class="project-face project-face-front">
                             <a class="project-preview preview-atlas" href="#case-study-atlas" aria-label="View Atlas case study">
@@ -267,7 +280,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card">
+                        <article class="project-card filter-web-apps">
                             <div class="project-flip-inner">
                                 <div class="project-face project-face-front">
                             <a class="project-preview preview-lumen" href="#case-study-lumen" aria-label="View Lumen case study">
@@ -295,7 +308,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card">
+                        <article class="project-card filter-design-systems filter-web-apps">
                             <div class="project-flip-inner">
                                 <div class="project-face project-face-front">
                             <a class="project-preview preview-fieldnotes" href="#case-study-fieldnotes" aria-label="View Fieldnotes case study">
