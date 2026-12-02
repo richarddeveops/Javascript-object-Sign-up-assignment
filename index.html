@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0f1219">
     <title>Create your account</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 </head>
 <body>
     <main class="scene">
@@ -16,29 +17,31 @@
                 <span class="brand-mark" aria-hidden="true">✦</span>
                 <span>Meridian</span>
             </div>
+            <p id="errorMsg" class="form-error animate__animated animate__infinite animate__heartBeat" role="alert" hidden >All fields are required.</p>
             <h1 id="signup-title">Create your account</h1>
             <p class="intro">Get started with a few details. Your next chapter begins here.</p>
-            <form action="#" method="post">
+            <form id="signupForm" novalidate>
                 <div class="name-fields">
                     <div class="field">
-                        <label for="first-name">First name</label>
-                        <input id="first-name" name="firstName" type="text" placeholder="Jamie" autocomplete="given-name" required>
+                        <label for="firstName">First name</label>
+                        <input id="firstName" name="firstName" type="text" placeholder="Jamie" autocomplete="given-name">
                     </div>
                     <div class="field">
-                        <label for="last-name">Last name</label>
-                        <input id="last-name" name="lastName" type="text" placeholder="Taylor" autocomplete="family-name" required>
+                        <label for="lastName">Last name</label>
+                        <input id="lastName" name="lastName" type="text" placeholder="Taylor" autocomplete="family-name">
                     </div>
                 </div>
                 <div class="field">
                     <label for="email">Email address</label>
-                    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+                    <input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8">
                 </div>
-                <button class="submit-button" type="submit">Create account</button>
+                <button class="submit-button" onclick="signUp()" id="signUpBtn" type="button">Create account</button>
             </form>
+            <div id="display" class="user-list" aria-live="polite"></div>
             <div class="social-signup" aria-label="Alternative signup options">
                 <div class="divider"><span>Or continue with</span></div>
                 <div class="social-buttons">
