@@ -38,7 +38,7 @@ const signIn = (event) => {
   alert(`Welcome back, ${matchedUser.firstName}!`);
 
   
-   window.location.href = "index.html";
+   window.location.href = "dashboard.html";
 };
 
 if (signinForm) {
