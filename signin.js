@@ -1,4 +1,53 @@
-let userInfo = JSON.parse(localStorage.getItem('info'))|| []
+const userInfo = JSON.parse(localStorage.getItem("info")) || [];
+const signinForm = document.getElementById("signinForm");
+const errorMsg = document.getElementById("errorMsg");
+
+const showError = (message) => {
+  if (!errorMsg) return;
+  errorMsg.textContent = message;
+  errorMsg.hidden = false;
+  errorMsg.style.display = "block";
+
+  setTimeout(() => {
+    errorMsg.hidden = true;
+    errorMsg.style.display = "none";
+  }, 5000);
+};
+
+const signIn = (event) => {
+  if (event) event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (email === "" || password === "") {
+    showError("Please enter both your email and password.");
+    return;
+  }
+
+  const matchedUser = userInfo.find(
+    (user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password
+  );
+
+  if (!matchedUser) {
+    showError("Invalid email or password. Please try again.");
+    return;
+  }
+
+  localStorage.setItem("currentUser", JSON.stringify(matchedUser));
+  alert(`Welcome back, ${matchedUser.firstName}!`);
+
+  
+   window.location.href = "dashboard.html";
+};
+
+if (signinForm) {
+  signinForm.addEventListener("submit", signIn);
+}
+
+
+
+/* let userInfo = JSON.parse(localStorage.getItem('info'))|| []
 
 const signUp = () => {
   let firstName = document.getElementById("firstName").value.trim();
@@ -57,4 +106,4 @@ const deleteButton=(index)=>{
   }
 }
 
-displayUser()
+displayUser() */
