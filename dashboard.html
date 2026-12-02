@@ -3,9 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Page</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#0b1014">
+    <title>NovaBook Studio | Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
+    <header class="site-header">
+        <a class="wordmark" href="dashboard.html" aria-label="Nova home">
+            <span class="wordmark-icon" aria-hidden="true">N</span>
+            <span>NOVA<span class="wordmark-light">TECH</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a class="nav-link nav-link--active" href="#overview">Overview</a>
+            <a class="nav-link" href="#product">Featured device</a>
+            <a class="nav-link" href="#details">Details</a>
+        </nav>
+        <div class="header-actions">
+            <button class="cart-button" type="button" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/>
+                    <circle cx="10" cy="20" r="1"/>
+                    <circle cx="18" cy="20" r="1"/>
+                </svg>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <span class="user-avatar" id="userAvatar" aria-label="Account">N</span>
+        </div>
+    </header>
+
+    <main class="dashboard-page" id="overview">
+        <section class="dashboard-heading" aria-label="Welcome">
+            <div>
+                <p class="eyebrow">YOUR NOVA DASHBOARD</p>
+                <h1>Make room for what’s next.</h1>
+                <p class="welcome-copy">A considered setup for brighter ideas and smoother days.</p>
+            </div>
+            <div class="heading-note">
+                <span class="online-dot" aria-hidden="true"></span>
+                <span>Curated for your workspace</span>
+            </div>
+        </section>
+
+        <section class="product-layout" id="product" aria-labelledby="product-title">
+            <div class="product-story">
+                <p class="product-eyebrow"><span class="eyebrow-line"></span>THE CREATOR SERIES · 2026</p>
+                <h2 id="product-title">NovaBook<br><span>Studio 14</span></h2>
+                <p class="product-description">
+                    A quiet, powerful workspace in a beautifully portable form. Built for big ideas, detailed work, and everywhere in between.
+                </p>
+                <div class="story-points">
+                    <div class="story-point">
+                        <span class="story-icon" aria-hidden="true">✦</span>
+                        <span><strong>OLED display</strong><small>True-to-life colour</small></span>
+                    </div>
+                    <div class="story-point">
+                        <span class="story-icon" aria-hidden="true">↗</span>
+                        <span><strong>All-day power</strong><small>Up to 18 hours</small></span>
+                    </div>
+                </div>
+                <div class="gallery-strip" aria-label="Product photos">
+                    <button class="gallery-thumb" type="button" data-gallery-open data-gallery-index="3" aria-label="Open workspace photo">
+                        <img data-gallery-thumb="3" alt="NovaBook in a creative workspace">
+                    </button>
+                    <button class="gallery-thumb" type="button" data-gallery-open data-gallery-index="4" aria-label="Open laptop detail photo">
+                        <img data-gallery-thumb="4" alt="NovaBook keyboard detail">
+                    </button>
+                    <button class="gallery-thumb" type="button" data-gallery-open data-gallery-index="5" aria-label="Open desk setup photo">
+                        <img data-gallery-thumb="5" alt="NovaBook desk setup">
+                    </button>
+                    <button class="gallery-more" type="button" data-gallery-open data-gallery-index="6" aria-label="View all 7 product photos">+4</button>
+                </div>
+            </div>
+
+            <div class="product-visual" id="productStage" aria-label="NovaBook product images">
+                <span class="visual-glow" aria-hidden="true"></span>
+                <span class="variant-word" id="variantWord" aria-hidden="true">Midnight</span>
+                <div class="product-photo-wrap" id="photoWrap">
+                    <img class="product-image is-active" data-product-variant="midnight" data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/0/1000/800" alt="NovaBook laptop on a desk">
+                    <img class="product-image" data-product-variant="glacier" data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/1/1000/800" alt="NovaBook laptop in a bright workspace" aria-hidden="true">
+                    <img class="product-image" data-product-variant="aurora" data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/2/1000/800" alt="NovaBook laptop being used at a desk" aria-hidden="true">
+                    <span class="photo-sheen" aria-hidden="true"></span>
+                    <span class="zoom-loupe" id="zoomLoupe" aria-hidden="true"></span>
+                </div>
+                <span class="visual-caption"><span class="caption-dot" aria-hidden="true"></span>Meet your new creative space</span>
+                <span class="visual-index">01 <span>/</span> 07</span>
+            </div>
+
+            <aside class="purchase-card" aria-label="Choose your NovaBook">
+                <div class="purchase-topline">
+                    <span class="stock-pill"><span aria-hidden="true"></span>New release</span>
+                    <button class="favorite-button" id="favoriteButton" type="button" aria-label="Save NovaBook to favourites" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <h3>Make it yours</h3>
+                <p class="purchase-subtitle">Configure your Studio 14</p>
+
+                <div class="review-line">
+                    <span class="stars" id="ratingStars" aria-label="4.8 out of 5 stars">★★★★★</span>
+                    <strong id="ratingValue">4.8</strong>
+                    <span class="review-count" id="reviewCount">(248 reviews)</span>
+                </div>
+
+                <div class="option-block">
+                    <div class="option-heading">
+                        <span>Memory &amp; storage</span>
+                        <span class="option-unit">SSD</span>
+                    </div>
+                    <div class="capacity-options" role="group" aria-label="Memory and storage">
+                        <button class="capacity-option is-selected" type="button" data-capacity="256" aria-pressed="true">
+                            <span>256 GB</span><small>Everyday</small>
+                        </button>
+                        <button class="capacity-option" type="button" data-capacity="512" aria-pressed="false">
+                            <span>512 GB</span><small>Studio</small>
+                        </button>
+                        <button class="capacity-option" type="button" data-capacity="1024" aria-pressed="false">
+                            <span>1 TB</span><small>Pro</small>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="stock-message" id="stockMessage" aria-live="polite"></p>
+
+                <div class="price-row">
+                    <span>Today’s price</span>
+                    <strong id="productPrice">$1,599</strong>
+                </div>
+
+                <div class="option-block colour-block">
+                    <div class="option-heading">
+                        <span>Finish</span>
+                        <span class="selected-colour" id="selectedColour">Midnight graphite</span>
+                    </div>
+                    <div class="colour-options" role="group" aria-label="Choose a finish">
+                        <button class="colour-swatch is-selected" type="button" data-variant="midnight" aria-label="Midnight graphite" aria-pressed="true" style="--swatch:#252c33"></button>
+                        <button class="colour-swatch" type="button" data-variant="glacier" aria-label="Glacier silver" aria-pressed="false" style="--swatch:#b7c8ce"></button>
+                        <button class="colour-swatch" type="button" data-variant="aurora" aria-label="Aurora blue" aria-pressed="false" style="--swatch:#748bc8"></button>
+                    </div>
+                </div>
+
+                <div class="purchase-actions">
+                    <button class="add-button" id="addToCart" type="button" data-state="idle">
+                        <span class="button-label">Add to cart</span>
+                        <span class="button-loading" aria-hidden="true"></span>
+                        <span class="button-added" aria-hidden="true">Added <b>✓</b></span>
+                    </button>
+                    <span class="secure-note"><span aria-hidden="true">⌑</span> Secure checkout</span>
+                </div>
+                <p class="favourite-note" id="favouriteNote" role="status" aria-live="polite"></p>
+            </aside>
+        </section>
+
+        <section class="spec-strip" id="details" aria-label="NovaBook highlights">
+            <div><span class="spec-icon">◫</span><span><strong>14.2″</strong><small>OLED display</small></span></div>
+            <div><span class="spec-icon">⌁</span><span><strong>12-core</strong><small>Nova silicon</small></span></div>
+            <div><span class="spec-icon">◉</span><span><strong>18 hours</strong><small>Battery life</small></span></div>
+            <div><span class="spec-icon">↗</span><span><strong>1.28 kg</strong><small>Ready to go</small></span></div>
+        </section>
+    </main>
+
+    <div class="gallery-assets" aria-hidden="true">
+        <img data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/3/1000/800" alt="">
+        <img data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/5/1000/800" alt="">
+        <img data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/6/1000/800" alt="">
+        <img data-gallery-photo data-picsum-tech data-picsum-size="1000/800" src="https://picsum.photos/id/8/1000/800" alt="">
+    </div>
+
+    <dialog class="gallery-dialog" id="galleryDialog" aria-label="NovaBook product gallery">
+        <div class="gallery-modal">
+            <div class="gallery-modal-header">
+                <div>
+                    <p class="eyebrow">NOVA STUDIO 14</p>
+                    <h2 id="galleryTitle">A closer look</h2>
+                </div>
+                <button class="close-gallery" type="button" data-gallery-close aria-label="Close gallery">×</button>
+            </div>
+            <div class="gallery-viewer">
+                <button class="gallery-step" type="button" data-gallery-step="-1" aria-label="Previous photo">‹</button>
+                <img id="galleryImage" src="https://picsum.photos/id/0/1200/900" alt="NovaBook laptop product photo">
+                <button class="gallery-step" type="button" data-gallery-step="1" aria-label="Next photo">›</button>
+            </div>
+            <div class="gallery-modal-footer">
+                <span id="galleryCount">1 / 7</span>
+                <span>Use arrow keys to browse</span>
+            </div>
+        </div>
+    </dialog>
+
+    <div class="cart-toast" id="cartToast" role="status" aria-live="polite">
+        <span class="toast-check" aria-hidden="true">✓</span>
+        <span><strong>Added to your cart</strong><small id="toastDetail"></small></span>
+    </div>
+
+    <footer class="site-footer">
+        <span>© 2026 NovaTech</span>
+        <button type="button" class="signout-button" id="signOut">Sign out</button>
+    </footer>
+
+    <script src="picsum-tech.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 </html>
