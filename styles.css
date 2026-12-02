@@ -26,6 +26,8 @@ body {
     display: grid;
     place-items: center;
     background: transparent;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 .scene {
@@ -699,18 +701,17 @@ html {
 
 .signup-card {
     position: relative;
-    transform-style: preserve-3d;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 26px;
     background: rgba(18, 24, 20, 0.82);
     box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .signup-card:hover {
-    transform: translateY(-4px) rotateX(0.5deg);
+    transform: translateY(-4px);
     border-color: rgba(200, 245, 96, 0.2);
     box-shadow: 0 38px 100px rgba(0, 0, 0, 0.48), 0 0 38px rgba(200, 245, 96, 0.06);
 }
@@ -748,8 +749,6 @@ html {
     background:
         radial-gradient(ellipse at 80% 10%, rgba(200, 245, 96, 0.12), transparent 58%),
         rgba(18, 24, 20, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 }
 
 .art-stat strong {
@@ -780,8 +779,6 @@ html {
 
 .auth-window {
     background: rgba(18, 24, 20, 0.74);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
 }
 
 .auth-track {
@@ -940,8 +937,6 @@ input:not(.mode-toggle):focus {
     border-color: rgba(255, 255, 255, 0.08) !important;
     border-radius: 14px !important;
     background: rgba(18, 24, 20, 0.82) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 }
 
 #display h4,
@@ -1472,7 +1467,6 @@ input:not(.mode-toggle):focus {
     padding: 18px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
-    transform-style: preserve-3d;
 }
 
 .auth-window {
@@ -1482,20 +1476,21 @@ input:not(.mode-toggle):focus {
 }
 
 #mode-signup:checked ~ .signup-card .auth-art {
-    transform: translateX(0);
-}
-
-#mode-signup:checked ~ .signup-card .auth-window {
-    transform: translateX(0);
-}
-
-#mode-signin:checked ~ .signup-card .auth-art {
     transform: translateX(100%);
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
 }
 
-#mode-signin:checked ~ .signup-card .auth-window {
+#mode-signup:checked ~ .signup-card .auth-window {
     transform: translateX(-100%);
+}
+
+#mode-signin:checked ~ .signup-card .auth-art {
+    transform: translateX(0);
+    box-shadow: none;
+}
+
+#mode-signin:checked ~ .signup-card .auth-window {
+    transform: translateX(0);
 }
 
 #mode-signup:checked ~ .signup-card .auth-track {
@@ -1503,7 +1498,7 @@ input:not(.mode-toggle):focus {
 }
 
 .scene {
-    perspective: 1600px;
+    perspective: none;
 }
 
 .auth-track {
@@ -2153,7 +2148,6 @@ input:not(.mode-toggle):focus {
     position: absolute;
     inset: 0;
     background: rgba(4, 7, 5, 0.78);
-    backdrop-filter: blur(8px);
 }
 
 .forgot-modal-card {
@@ -2166,7 +2160,7 @@ input:not(.mode-toggle):focus {
     color: #e8e8de;
     background: rgba(18, 24, 20, 0.96);
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 36px rgba(200, 245, 96, 0.06);
-    backdrop-filter: blur(18px);
+    backdrop-filter: blur(12px);
 }
 
 .forgot-close {
