@@ -3409,7 +3409,10 @@ body {
     box-shadow: 0 5px 16px rgba(200, 245, 96, 0.14);
 }
 
-.project-filter-radio:focus-visible ~ .project-filters label[for] {
+#filter-all:focus-visible ~ .project-filters label[for="filter-all"],
+#filter-design-systems:focus-visible ~ .project-filters label[for="filter-design-systems"],
+#filter-web-apps:focus-visible ~ .project-filters label[for="filter-web-apps"],
+#filter-data-visuals:focus-visible ~ .project-filters label[for="filter-data-visuals"] {
     outline: 2px solid rgba(200, 245, 96, 0.85);
     outline-offset: 3px;
 }
