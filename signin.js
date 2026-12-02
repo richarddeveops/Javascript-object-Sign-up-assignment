@@ -1,41 +1,33 @@
-let registeredUsers = JSON.parse(localStorage.getItem("info")) || [];
+let registeredUsers = JSON.parse(localStorage.getItem('info')) || [];
 
 const signIn = () => {
-  let email = document.getElementById("signinEmail").value.trim();
-  let password = document.getElementById("signinPassword").value.trim();
-  let signinError = document.getElementById("signinErrorMsg");
+  let email = document.getElementById('email').value.trim();
+  let password = document.getElementById('password').value.trim();
+  let errorMsg = document.getElementById('errorMsg');
 
   if (email === "" || password === "") {
-    signinError.innerText = "Please enter your email and password.";
-    signinError.style.display = "block";
+    errorMsg.innerText = 'Please enter your email and password.';
+    errorMsg.style.display = "block";
     setTimeout(() => {
-      signinError.style.display = "none";
+      errorMsg.style.display = "none";
     }, 10000);
   } else {
-    const found = registeredUsers.find(
+    let found = registeredUsers.find(
       (u) => u.email === email && u.password === password
     );
 
     if (!found) {
-      signinError.innerText = "Invalid email or password.";
-      signinError.style.display = "block";
+      errorMsg.innerText = 'Invalid email or password.';
+      errorMsg.style.display = "block";
       setTimeout(() => {
-        signinError.style.display = "none";
+        errorMsg.style.display = "none";
       }, 10000);
     } else {
-      localStorage.setItem("currentUser", JSON.stringify(found));
-      alert(`Welcome back, ${found.firstName}!`);
-
-      document.getElementById("signinEmail").value = "";
-      document.getElementById("signinPassword").value = "";
-
+      localStorage.setItem('currentUser', JSON.stringify(found));
       window.location.href = "dashboard.html";
     }
   }
 };
-
-
-
 
 /* let userInfo = JSON.parse(localStorage.getItem('info'))|| []
 
