@@ -3,30 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1412">
+    <meta name="theme-color" content="#0b0f0c">
     <meta name="description" content="Discover the AetherBook Pro 14 from Nova Studio.">
     <title>AetherBook Pro 14 — Nova Studio</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard.js" defer></script>
 </head>
 <body class="dashboard-page">
     <header class="store-header">
         <a class="store-brand" href="dashboard.html" aria-label="Nova Studio home">
             <span class="store-brand-mark" aria-hidden="true">N</span>
-            <span>NOVA<span class="store-brand-light">STUDIO</span></span>
+            <span class="store-brand-name">NOVA<span>STUDIO</span></span>
         </a>
+
         <nav class="store-nav" aria-label="Main navigation">
             <a href="#discover" aria-current="page">Discover</a>
             <a href="#specifications">Laptops</a>
             <a href="#benefits">Our promise</a>
         </nav>
+
         <div class="store-actions">
-            <a class="account-link" href="index.html">Account <span aria-hidden="true">↗</span></a>
-            <a class="bag-link" href="#purchase">Bag <span>02</span></a>
+            <div class="account-wrap">
+                <button class="account-trigger" id="account-toggle" type="button" aria-expanded="false" aria-controls="account-menu">
+                    <span class="account-avatar" id="account-avatar" aria-hidden="true">G</span>
+                    <span class="account-greeting"><small>Welcome back</small><strong id="current-user-name">Guest</strong></span>
+                    <svg class="chevron-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                </button>
+                <div class="account-menu" id="account-menu" hidden>
+                    <div class="account-menu-profile">
+                        <strong id="menu-user-name">Guest</strong>
+                        <span id="menu-user-email">Sign in to sync your account</span>
+                    </div>
+                    <a id="account-manage" href="index.html">Sign in to your account</a>
+                    <button id="signout-button" type="button" hidden>Sign out</button>
+                </div>
+            </div>
+
+            <div class="bag-wrap">
+                <button class="bag-link" id="bag-toggle" type="button" aria-expanded="false" aria-controls="bag-menu">
+                    <span>Bag</span>
+                    <span class="bag-count" id="bag-count" aria-live="polite">0</span>
+                </button>
+                <div class="bag-menu" id="bag-menu" hidden>
+                    <div class="bag-menu-heading">
+                        <strong>Your bag</strong>
+                        <span id="bag-item-count">0 items</span>
+                    </div>
+                    <p id="bag-summary">Your next favorite thing belongs here.</p>
+                    <a href="#purchase">Explore AetherBook Pro <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
         </div>
     </header>
 
     <main class="store-main">
-        <div class="product-breadcrumb">
+        <div class="product-breadcrumb" aria-label="Breadcrumb">
             <a href="#discover">Store</a><span aria-hidden="true">/</span>
             <a href="#specifications">Computers</a><span aria-hidden="true">/</span>
             <span>AetherBook Pro 14</span>
@@ -35,16 +66,16 @@
         <section class="product-hero" id="discover" aria-labelledby="product-title">
             <div class="product-copy">
                 <p class="product-eyebrow"><span class="eyebrow-line"></span> AETHER SERIES <span>01 / 04</span></p>
-                <h1 id="product-title">Make room<br>for <em>what’s next.</em></h1>
+                <h1 id="product-title">Make room for <em>what’s next.</em></h1>
                 <p class="product-name">AetherBook Pro 14</p>
-                <p class="product-description">A beautifully capable laptop for big ideas, late-night builds, and everything in between.</p>
+                <p class="product-description">A beautifully capable laptop for big ideas, late-night builds, and everything in between. Remarkable power, made to move with you.</p>
 
                 <a class="spec-link" href="#specifications">Meet your next machine <span aria-hidden="true">↘</span></a>
 
-                <div class="product-highlights" id="specifications">
-                    <div><strong>M4</strong><span>Nova silicon</span></div>
-                    <div><strong>18h</strong><span>All-day battery</span></div>
-                    <div><strong>1.3kg</strong><span>Made to move</span></div>
+                <div class="product-highlights" id="specifications" aria-label="Product highlights">
+                    <div class="highlight-item"><strong>M4</strong><span>Nova silicon</span></div>
+                    <div class="highlight-item"><strong>18h</strong><span>All-day battery</span></div>
+                    <div class="highlight-item"><strong>1.3kg</strong><span>Made to move</span></div>
                 </div>
             </div>
 
@@ -55,16 +86,36 @@
                 </div>
                 <div class="gallery-stage">
                     <span class="gallery-watermark" aria-hidden="true">AETHER</span>
-                    <img class="gallery-image gallery-image-one" src="https://picsum.photos/id/0/1200/900" alt="Laptop ready for a focused work session">
-                    <img class="gallery-image gallery-image-two" src="https://picsum.photos/id/1/1200/900" alt="Laptop and accessories arranged on a desk">
-                    <img class="gallery-image gallery-image-three" src="https://picsum.photos/id/2/1200/900" alt="Close view of a laptop workspace">
-                    <img class="gallery-image gallery-image-four" src="https://picsum.photos/id/3/1200/900" alt="Laptop in a bright, modern setting">
-                    <span class="gallery-count">01 <span>/</span> 04</span>
-                    <span class="gallery-caption">POWER, WITHOUT THE WEIGHT.</span>
+                    <img class="gallery-image gallery-image-one is-active" src="https://picsum.photos/id/0/1200/900" alt="Laptop ready for a focused work session" data-slide="0">
+                    <img class="gallery-image gallery-image-two" src="https://picsum.photos/id/1/1200/900" alt="Laptop and accessories arranged on a desk" data-slide="1" aria-hidden="true">
+                    <img class="gallery-image gallery-image-three" src="https://picsum.photos/id/2/1200/900" alt="Close view of a laptop workspace" data-slide="2" aria-hidden="true">
+                    <img class="gallery-image gallery-image-four" src="https://picsum.photos/id/3/1200/900" alt="Laptop in a bright, modern setting" data-slide="3" aria-hidden="true">
+                    <span class="gallery-count"><span id="slide-current">01</span> <span>/</span> 04</span>
+                    <span class="gallery-caption"><i class="status-dot" aria-hidden="true"></i><span id="slide-caption">POWER, WITHOUT THE WEIGHT.</span></span>
                 </div>
-                <div class="gallery-footer">
-                    <span>Four perspectives. One remarkable machine.</span>
-                    <span class="gallery-arrows" aria-hidden="true">↗ &nbsp; ↘</span>
+                <div class="gallery-controls">
+                    <div class="gallery-thumbnails" role="group" aria-label="Choose a product photo">
+                        <button class="gallery-thumb is-active" type="button" data-slide="0" aria-label="Show photo 1" aria-current="true">
+                            <img src="https://picsum.photos/id/0/180/130" alt="">
+                        </button>
+                        <button class="gallery-thumb" type="button" data-slide="1" aria-label="Show photo 2">
+                            <img src="https://picsum.photos/id/1/180/130" alt="">
+                        </button>
+                        <button class="gallery-thumb" type="button" data-slide="2" aria-label="Show photo 3">
+                            <img src="https://picsum.photos/id/2/180/130" alt="">
+                        </button>
+                        <button class="gallery-thumb" type="button" data-slide="3" aria-label="Show photo 4">
+                            <img src="https://picsum.photos/id/3/180/130" alt="">
+                        </button>
+                    </div>
+                    <div class="gallery-arrows">
+                        <button id="gallery-prev" type="button" aria-label="Previous photo">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m0 0 5-5m-5 5 5 5"/></svg>
+                        </button>
+                        <button id="gallery-next" type="button" aria-label="Next photo">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -78,7 +129,7 @@
                 </div>
 
                 <fieldset class="choice-group">
-                    <legend>Choose your size <span>Compare sizes</span></legend>
+                    <legend>Choose your size <a href="#specifications">Compare</a></legend>
                     <div class="size-options">
                         <input type="radio" name="size" id="size-14" value="14-inch" checked>
                         <label for="size-14"><strong>14″</strong><small>Light & agile</small></label>
@@ -88,31 +139,37 @@
                 </fieldset>
 
                 <fieldset class="choice-group color-group">
-                    <legend>Finish <span>Graphite</span></legend>
+                    <legend>Finish <span id="finish-current">Graphite</span></legend>
                     <div class="color-options">
                         <input type="radio" name="finish" id="finish-graphite" value="graphite" checked>
-                        <label class="color-swatch swatch-graphite" for="finish-graphite" aria-label="Graphite"></label>
+                        <label class="color-choice" for="finish-graphite"><span class="color-swatch swatch-graphite" aria-hidden="true"></span><span>Graphite</span></label>
                         <input type="radio" name="finish" id="finish-silver" value="silver">
-                        <label class="color-swatch swatch-silver" for="finish-silver" aria-label="Silver"></label>
+                        <label class="color-choice" for="finish-silver"><span class="color-swatch swatch-silver" aria-hidden="true"></span><span>Silver</span></label>
                         <input type="radio" name="finish" id="finish-forest" value="forest">
-                        <label class="color-swatch swatch-forest" for="finish-forest" aria-label="Forest"></label>
+                        <label class="color-choice" for="finish-forest"><span class="color-swatch swatch-forest" aria-hidden="true"></span><span>Forest</span></label>
                     </div>
                 </fieldset>
 
-                <div class="purchase-price">
-                    <span>Starting at</span>
-                    <strong>$1,499</strong>
-                    <small>or $124.92/mo. for 12 months</small>
+                <div class="purchase-price" aria-live="polite">
+                    <div class="price-main">
+                        <span id="price-model">AetherBook Pro 14</span>
+                        <strong id="product-price">$1,499</strong>
+                    </div>
+                    <p class="price-monthly">or <strong id="monthly-price">$124.92</strong>/mo. for 12 months</p>
                 </div>
-                <button class="buy-button" type="button">Add to bag <span aria-hidden="true">↗</span></button>
+                <button class="buy-button" id="add-to-bag" type="button">
+                    <span>Add to bag</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m0 0-5-5m5 5-5 5"/></svg>
+                </button>
                 <p class="shipping-note"><span aria-hidden="true">✦</span> Free delivery & 30-day returns</p>
+                <p class="cart-feedback" id="cart-feedback" role="status" aria-live="polite"></p>
             </aside>
         </section>
 
         <section class="benefit-strip" id="benefits" aria-label="Nova Studio customer benefits">
-            <div><span class="benefit-icon" aria-hidden="true">✳</span><p><strong>Thoughtful by design</strong><span>Every detail has a purpose.</span></p></div>
-            <div><span class="benefit-icon" aria-hidden="true">↗</span><p><strong>Free, fast delivery</strong><span>At your door in 2–4 days.</span></p></div>
-            <div><span class="benefit-icon" aria-hidden="true">◇</span><p><strong>Here when you need us</strong><span>Two years of Nova Care included.</span></p></div>
+            <div class="benefit-item"><span class="benefit-icon" aria-hidden="true">✳</span><p><strong>Thoughtful by design</strong><span>Every detail has a purpose.</span></p></div>
+            <div class="benefit-item"><span class="benefit-icon" aria-hidden="true">↗</span><p><strong>Free, fast delivery</strong><span>At your door in 2–4 days.</span></p></div>
+            <div class="benefit-item"><span class="benefit-icon" aria-hidden="true">◇</span><p><strong>Here when you need us</strong><span>Two years of Nova Care included.</span></p></div>
         </section>
 
         <footer class="store-footer">
