@@ -1,49 +1,39 @@
-const userInfo = JSON.parse(localStorage.getItem("info")) || [];
-const signinForm = document.getElementById("signinForm");
-const errorMsg = document.getElementById("errorMsg");
+let registeredUsers = JSON.parse(localStorage.getItem("info")) || [];
 
-const showError = (message) => {
-  if (!errorMsg) return;
-  errorMsg.textContent = message;
-  errorMsg.hidden = false;
-  errorMsg.style.display = "block";
-
-  setTimeout(() => {
-    errorMsg.hidden = true;
-    errorMsg.style.display = "none";
-  }, 5000);
-};
-
-const signIn = (event) => {
-  if (event) event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+const signIn = () => {
+  let email = document.getElementById("signinEmail").value.trim();
+  let password = document.getElementById("signinPassword").value.trim();
+  let signinError = document.getElementById("signinErrorMsg");
 
   if (email === "" || password === "") {
-    showError("Please enter both your email and password.");
-    return;
+    signinError.innerText = "Please enter your email and password.";
+    signinError.style.display = "block";
+    setTimeout(() => {
+      signinError.style.display = "none";
+    }, 10000);
+  } else {
+    const found = registeredUsers.find(
+      (u) => u.email === email && u.password === password
+    );
+
+    if (!found) {
+      signinError.innerText = "Invalid email or password.";
+      signinError.style.display = "block";
+      setTimeout(() => {
+        signinError.style.display = "none";
+      }, 10000);
+    } else {
+      localStorage.setItem("currentUser", JSON.stringify(found));
+      alert(`Welcome back, ${found.firstName}!`);
+
+      document.getElementById("signinEmail").value = "";
+      document.getElementById("signinPassword").value = "";
+
+      window.location.href = "dashboard.html";
+    }
   }
-
-  const matchedUser = userInfo.find(
-    (user) => user.email.toLowerCase() === email.toLowerCase() && user.password === password
-  );
-
-  if (!matchedUser) {
-    showError("Invalid email or password. Please try again.");
-    return;
-  }
-
-  localStorage.setItem("currentUser", JSON.stringify(matchedUser));
-  alert(`Welcome back, ${matchedUser.firstName}!`);
-
-  
-   window.location.href = "dashboard.html";
 };
 
-if (signinForm) {
-  signinForm.addEventListener("submit", signIn);
-}
 
 
 
