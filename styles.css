@@ -1,0 +1,557 @@
+:root {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e6f0eb;
+    background: #0b1412;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 28px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 12% 10%, rgba(56, 168, 121, 0.16), transparent 34%),
+        #0b1412;
+}
+
+.scene {
+    position: relative;
+    width: min(100%, 1180px);
+}
+
+.mode-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.signup-card {
+    display: flex;
+    min-height: min(760px, calc(100vh - 56px));
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    background: #111b22;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+}
+
+.auth-art {
+    display: grid;
+    flex: 0 0 55%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 18px;
+    background: #0c1519;
+}
+
+.art-tile {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background-position: center;
+    background-size: cover;
+}
+
+.art-photo--one {
+    background-image:
+        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
+        url("https://picsum.photos/id/0/900/1100");
+}
+
+.art-photo--two {
+    background-image:
+        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
+        url("https://picsum.photos/id/1/900/1100");
+}
+
+.art-photo--three {
+    background-image:
+        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
+        url("https://picsum.photos/id/2/900/1100");
+}
+
+.art-photo--four {
+    background-image:
+        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
+        url("https://picsum.photos/id/3/900/1100");
+}
+
+.art-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    color: #fff;
+    text-align: center;
+}
+
+.art-stat strong {
+    margin-bottom: 8px;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: -0.06em;
+}
+
+.art-stat span {
+    max-width: 230px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.art-stat--orange {
+    background: #db783d;
+}
+
+.art-stat--green {
+    background: #25885f;
+}
+
+.auth-window {
+    flex: 1 1 45%;
+    min-width: 0;
+    min-height: min(760px, calc(100vh - 56px));
+    overflow: hidden;
+    background: #111b22;
+}
+
+.auth-track {
+    display: grid;
+    width: 200%;
+    min-height: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+    align-content: center;
+    padding: 38px 0;
+    background: linear-gradient(90deg, #111b22 0 50%, #131e25 50% 100%);
+    transition: transform 680ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+#mode-signin:checked ~ .signup-card .auth-track {
+    transform: translateX(-50%);
+}
+
+.panel-heading {
+    grid-row: 1;
+    padding: 0 clamp(28px, 4vw, 54px);
+}
+
+.signup-heading {
+    grid-column: 1;
+}
+
+.signin-heading {
+    grid-column: 2;
+}
+
+.panel-account {
+    min-height: 20px;
+    margin: 0 0 26px;
+    color: #9aa9a2;
+    font-size: 13px;
+    text-align: right;
+}
+
+.mode-link {
+    margin-left: 5px;
+    color: #69d6a5;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.mode-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#mode-signup:focus-visible ~ .signup-card label[for="mode-signup"],
+#mode-signin:focus-visible ~ .signup-card label[for="mode-signin"] {
+    outline: 3px solid rgba(105, 214, 165, 0.5);
+    outline-offset: 3px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: #e7f2ec;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.brand-mark {
+    display: grid;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border-radius: 11px;
+    color: #fff;
+    background: #25885f;
+    box-shadow: 0 6px 15px rgba(56, 168, 121, 0.22);
+    font-size: 18px;
+}
+
+h1 {
+    margin: 0;
+    color: #f3f8f5;
+    font-size: clamp(27px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.intro {
+    min-height: 48px;
+    margin: 10px 0 20px;
+    color: #9aa9a2;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.name-fields,
+.name-placeholder {
+    grid-row: 2;
+}
+
+.name-fields {
+    display: grid;
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 clamp(28px, 4vw, 54px);
+}
+
+.name-placeholder {
+    grid-column: 2;
+    min-height: 74px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.shared-fields {
+    grid-row: 3;
+    grid-column: 1;
+    padding: 0 clamp(28px, 4vw, 54px);
+}
+
+#mode-signin:checked ~ .signup-card .shared-fields {
+    grid-column: 2;
+}
+
+.form-error {
+    margin: 0 0 15px;
+    padding: 12px 14px;
+    border: 1px solid #713a3a;
+    border-radius: 10px;
+    color: #ffc2ba;
+    background: #351e20;
+    font-size: 13px;
+}
+
+.form-error[hidden] {
+    display: none;
+}
+
+label {
+    color: #c6d3cd;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.015em;
+}
+
+input:not(.mode-toggle) {
+    width: 100%;
+    min-height: 47px;
+    padding: 0 13px;
+    border: 1px solid #33443d;
+    border-radius: 9px;
+    outline: none;
+    color: #e6f0eb;
+    background: #17231f;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+input:not(.mode-toggle)::placeholder {
+    color: #899b92;
+}
+
+input:not(.mode-toggle):focus {
+    border-color: #38a879;
+    background: #192b24;
+    box-shadow: 0 0 0 3px rgba(56, 168, 121, 0.18);
+}
+
+.submit-button {
+    min-height: 49px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    background: #287c5b;
+    box-shadow: 0 7px 16px rgba(40, 124, 91, 0.25);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-1px);
+    background: #32956d;
+    box-shadow: 0 9px 20px rgba(40, 124, 91, 0.32);
+}
+
+.submit-button:focus-visible,
+.social-button:focus-visible,
+.mode-link:focus-visible {
+    outline: 3px solid rgba(105, 214, 165, 0.5);
+    outline-offset: 3px;
+}
+
+.signup-submit,
+.signin-submit-form {
+    grid-row: 4;
+    margin: 5px clamp(28px, 4vw, 54px) 0;
+}
+
+.signup-submit {
+    grid-column: 1;
+}
+
+.signin-submit-form {
+    grid-column: 2;
+}
+
+.signin-submit-form .submit-button {
+    width: 100%;
+}
+
+.signup-extras,
+.signin-social {
+    grid-row: 5;
+    align-self: start;
+    padding: 0 clamp(28px, 4vw, 54px);
+}
+
+.signup-extras {
+    grid-column: 1;
+}
+
+.signin-social {
+    grid-column: 2;
+}
+
+.social-signup {
+    margin-top: 24px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #87988f;
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+    flex: 1;
+    height: 1px;
+    background: #2b3a34;
+    content: "";
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.social-button {
+    display: grid;
+    min-height: 45px;
+    place-items: center;
+    border: 1px solid #33443d;
+    border-radius: 9px;
+    color: #d7e3dd;
+    background: #17231f;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.social-button:hover {
+    border-color: #557766;
+    background: #1c2b25;
+}
+
+.social-button svg {
+    width: 19px;
+    height: 19px;
+}
+
+#display {
+    display: grid;
+    gap: 10px;
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+#display article {
+    padding: 12px 14px !important;
+    border-color: #33443d !important;
+    border-radius: 10px !important;
+    background: #17231f !important;
+    box-shadow: none !important;
+}
+
+#display h4,
+#display p {
+    padding: 0 !important;
+    border: 0 !important;
+    color: #c0cec7 !important;
+    background: transparent !important;
+}
+
+#display h4 {
+    margin: 0 0 8px !important;
+    color: #69d6a5 !important;
+}
+
+#display p {
+    margin: 0 0 4px !important;
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 20px;
+    }
+
+    .signup-card,
+    .auth-window {
+        min-height: calc(100vh - 40px);
+    }
+
+    .auth-art {
+        flex-basis: 45%;
+    }
+
+    .auth-window {
+        flex-basis: 55%;
+    }
+
+    .panel-heading,
+    .name-fields,
+    .shared-fields,
+    .signup-extras,
+    .signin-social {
+        padding-right: 28px;
+        padding-left: 28px;
+    }
+
+    .signup-submit,
+    .signin-submit-form {
+        margin-right: 28px;
+        margin-left: 28px;
+    }
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 16px;
+    }
+
+    .signup-card {
+        min-height: 0;
+        flex-direction: column;
+        border-radius: 18px;
+    }
+
+    .auth-art {
+        display: none;
+    }
+
+    .auth-window {
+        flex: auto;
+        min-height: 700px;
+    }
+
+    .auth-track {
+        min-height: 700px;
+        padding: 30px 0;
+    }
+}
+
+@media (max-width: 440px) {
+    body {
+        padding: 10px;
+    }
+
+    .auth-window {
+        min-height: 760px;
+    }
+
+    .auth-track {
+        min-height: 760px;
+    }
+
+    .panel-heading,
+    .name-fields,
+    .shared-fields,
+    .signup-extras,
+    .signin-social {
+        padding-right: 22px;
+        padding-left: 22px;
+    }
+
+    .signup-submit,
+    .signin-submit-form {
+        margin-right: 22px;
+        margin-left: 22px;
+    }
+
+    .name-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .name-placeholder {
+        min-height: 136px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
