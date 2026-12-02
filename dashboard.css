@@ -34,6 +34,8 @@ body {
     background:
         radial-gradient(ellipse at 48% -15%, rgba(56, 189, 248, 0.07), transparent 38%),
         var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
 a {
@@ -107,8 +109,8 @@ input:focus-visible + label {
     gap: 24px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(7, 11, 20, 0.72);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .brand,
@@ -223,8 +225,6 @@ input:focus-visible + label {
     border-radius: 15px;
     background: rgba(15, 21, 33, 0.94);
     box-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
 }
 
 .popover-eyebrow {
@@ -333,8 +333,6 @@ input:focus-visible + label {
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 13px;
     background: rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
 }
 
 .view-switcher label {
@@ -410,8 +408,6 @@ input:focus-visible + label {
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.05);
     box-shadow: 0 16px 46px rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
 }
 
 .glass-card {
@@ -1530,8 +1526,6 @@ input:focus-visible + label {
     opacity: 0;
     pointer-events: none;
     transition: opacity 180ms ease, visibility 180ms ease;
-    backdrop-filter: blur(11px);
-    -webkit-backdrop-filter: blur(11px);
 }
 
 .case-modal:target {
@@ -2207,13 +2201,6 @@ textarea:focus-visible {
     outline-color: var(--lime);
 }
 
-.workspace-grid,
-.project-grid,
-.contact-section {
-    perspective: 1200px;
-    transform-style: preserve-3d;
-}
-
 .workspace-grid {
     gap: 18px;
 }
@@ -2225,13 +2212,12 @@ textarea:focus-visible {
     border-radius: 20px;
     background: var(--glass);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24), inset 0 1px rgba(255, 255, 255, 0.035);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .glass-card {
     position: relative;
-    transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -2239,16 +2225,11 @@ textarea:focus-visible {
     z-index: 2;
     border-color: rgba(200, 245, 96, 0.32);
     box-shadow: 0 26px 70px rgba(0, 0, 0, 0.32), 0 0 28px rgba(200, 245, 96, 0.06), inset 0 1px rgba(255, 255, 255, 0.06);
-    transform: translateY(-5px) rotateX(2deg) rotateY(-1.5deg);
+    transform: translateY(-4px);
 }
 
 .glass-card:nth-child(2n):hover {
-    transform: translateY(-5px) rotateX(2deg) rotateY(1.5deg);
-}
-
-.glass-card > * {
-    transform: translateZ(24px);
-    transform-style: preserve-3d;
+    transform: translateY(-4px);
 }
 
 .card-kicker {
@@ -2473,31 +2454,23 @@ textarea:focus-visible {
     border-radius: 20px;
     background: transparent;
     box-shadow: none;
-    perspective: 1200px;
-    transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card:hover {
     border-color: transparent;
     box-shadow: none;
-    transform: translateY(-4px) rotateX(1.5deg) rotateY(-1deg);
+    transform: translateY(-4px);
 }
 
 .project-card:nth-child(2):hover {
-    transform: translateY(-4px) rotateX(1.5deg) rotateY(1deg);
+    transform: translateY(-4px);
 }
 
 .project-flip-inner {
     position: relative;
     width: 100%;
     height: 100%;
-    transform-style: preserve-3d;
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card:hover .project-flip-inner {
-    transform: rotateY(180deg);
 }
 
 .project-face {
@@ -2508,13 +2481,12 @@ textarea:focus-visible {
     min-width: 0;
     overflow: hidden;
     border-radius: 20px;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    transform-style: preserve-3d;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
 .project-face-front {
-    transform: rotateY(0deg) translateZ(1px);
+    opacity: 1;
+    visibility: visible;
 }
 
 .project-face-back {
@@ -2523,11 +2495,18 @@ textarea:focus-visible {
     background:
         radial-gradient(circle at 100% 0, rgba(200, 245, 96, 0.12), transparent 42%),
         linear-gradient(145deg, rgba(28, 38, 27, 0.97), rgba(18, 24, 20, 0.98));
-    transform: rotateY(180deg);
+    opacity: 0;
+    visibility: hidden;
 }
 
-.project-face-back > * {
-    transform: translateZ(24px);
+.project-card:hover .project-face-front {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.project-card:hover .project-face-back {
+    opacity: 1;
+    visibility: visible;
 }
 
 .project-preview {
@@ -2750,12 +2729,12 @@ textarea:focus-visible {
     background:
         radial-gradient(ellipse at 100% 0, rgba(200, 245, 96, 0.1), transparent 38%),
         rgba(18, 24, 20, 0.97);
-    transform: scale(0.9) translateZ(-60px);
+    transform: scale(0.9);
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .case-modal:target .case-modal-card {
-    transform: scale(1) translateZ(0);
+    transform: scale(1);
 }
 
 .modal-eyebrow,
@@ -2794,7 +2773,6 @@ textarea:focus-visible {
     background:
         radial-gradient(ellipse at 0 0, rgba(200, 245, 96, 0.09), transparent 42%),
         rgba(18, 24, 20, 0.86);
-    transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     scroll-margin-top: 108px;
 }
@@ -2802,14 +2780,13 @@ textarea:focus-visible {
 .contact-section:hover {
     border-color: rgba(200, 245, 96, 0.24);
     box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3), 0 0 32px rgba(200, 245, 96, 0.055);
-    transform: rotateX(1deg) rotateY(-0.7deg);
+    transform: translateY(-4px);
 }
 
 .contact-copy,
 .contact-form {
     position: relative;
     z-index: 1;
-    transform: translateZ(24px);
 }
 
 .contact-copy h2 {
@@ -3148,10 +3125,6 @@ textarea:focus-visible {
         transform: none;
     }
 
-    .project-card:hover .project-flip-inner {
-        transform: rotateY(180deg);
-    }
-
     .case-modal:target .case-modal-card {
         transform: none;
     }
@@ -3246,13 +3219,11 @@ body {
 .topbar,
 .glass-card,
 .project-face,
-.contact-section,
-.studio-popover,
-.contact-form {
+.contact-section {
     border-color: rgba(255, 255, 255, 0.08);
     background-color: rgba(18, 24, 20, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .topbar {
