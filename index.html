@@ -3,27 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1412">
-    <title>Sign in to Jobsly</title>
+    <meta name="theme-color" content="#0b0f0c">
+    <title>Meridian — Sign In &amp; Create Account</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="bg-slideshow" aria-hidden="true">
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+        <div class="bg-slide"></div>
+    </div>
     <main class="scene">
         <input class="mode-toggle" type="radio" name="auth-mode" id="mode-signup" aria-label="Show sign up">
         <input class="mode-toggle" type="radio" name="auth-mode" id="mode-signin" aria-label="Show sign in" checked>
 
-        <section class="signup-card" aria-label="Jobsly account access">
+        <section class="signup-card" aria-label="Meridian account access">
             <aside class="auth-art" aria-hidden="true">
                 <div class="art-tile art-photo--one"></div>
-                <div class="art-tile art-stat art-stat--orange">
-                    <strong>41%</strong>
-                    <span>of recruiters say entry-level positions are the hardest to fill.</span>
+                <div class="art-tile art-stat art-stat--lime">
+                    <strong>01</strong>
+                    <span>Daily Focus &amp; Sprints</span>
                 </div>
                 <div class="art-tile art-photo--two"></div>
-                <div class="art-tile art-photo--three"></div>
-                <div class="art-tile art-stat art-stat--green">
-                    <strong>76%</strong>
-                    <span>of hiring managers say finding the right candidates is their greatest challenge.</span>
+                <div class="art-tile art-stat art-stat--olive">
+                    <strong>02</strong>
+                    <span>Interactive Case Studies</span>
+                </div>
+                <div class="art-tile art-stat art-stat--lime">
+                    <strong>03</strong>
+                    <span>Zero-Clutter Dark Studio</span>
                 </div>
                 <div class="art-tile art-photo--four"></div>
             </aside>
@@ -32,32 +41,34 @@
                 <div class="auth-track">
                     <section class="panel-heading signup-heading" aria-labelledby="signup-title">
                         <p class="panel-account">Already have an account?<label class="mode-link" for="mode-signin">Sign in</label></p>
+                        <p class="panel-eyebrow">Join Meridian Studio</p>
                         <div class="brand">
                             <span class="brand-mark" aria-hidden="true">✦</span>
-                            <span>Jobsly</span>
+                            <span>Meridian</span>
                         </div>
-                        <h1 id="signup-title">Create your account</h1>
-                        <p class="intro">Get started with a few details. Your next chapter begins here.</p>
+                        <h1 id="signup-title">Create your workspace</h1>
+                        <p class="intro">Set up your personal studio to organize daily focus tasks, milestones, and featured projects.</p>
                     </section>
 
                     <section class="panel-heading signin-heading" aria-labelledby="signin-title">
                         <p class="panel-account">Don't have an account?<label class="mode-link" for="mode-signup">Sign up</label></p>
+                        <p class="panel-eyebrow">Personal Studio &amp; Showcase</p>
                         <div class="brand">
                             <span class="brand-mark" aria-hidden="true">✦</span>
-                            <span>Jobsly</span>
+                            <span>Meridian</span>
                         </div>
-                        <h1 id="signin-title">Sign in to Jobsly</h1>
-                        <p class="intro">Welcome back! Please enter your login details below.</p>
+                        <h1 id="signin-title">Sign in to Meridian</h1>
+                        <p class="intro">Pick up right where you left off—manage your daily sprints, workspace notes, and creative case studies.</p>
                     </section>
 
                     <div class="name-fields">
                         <div class="field">
                             <label for="firstName">First name</label>
-                            <input id="firstName" name="firstName" type="text" placeholder="Jamie" autocomplete="given-name">
+                            <input id="firstName" name="firstName" type="text" placeholder="First name" autocomplete="given-name">
                         </div>
                         <div class="field">
                             <label for="lastName">Last name</label>
-                            <input id="lastName" name="lastName" type="text" placeholder="Taylor" autocomplete="family-name">
+                            <input id="lastName" name="lastName" type="text" placeholder="Last name" autocomplete="family-name">
                         </div>
                     </div>
                     <div class="name-placeholder" aria-hidden="true"></div>
@@ -66,11 +77,11 @@
                         <p id="errorMsg" class="form-error" role="alert" hidden>Please check the details you entered.</p>
                         <div class="field">
                             <label for="email">Email address</label>
-                            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+                            <input id="email" name="email" type="email" placeholder="you@meridian.studio" autocomplete="email">
                         </div>
                         <div class="field">
                             <label for="password">Password</label>
-                            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+                            <input id="password" name="password" type="password" placeholder="Create a password" autocomplete="current-password">
                         </div>
                     </div>
 
