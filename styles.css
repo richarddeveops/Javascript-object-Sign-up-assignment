@@ -1450,6 +1450,194 @@ input:not(.mode-toggle):focus {
     border: 0;
 }
 
+.signup-card {
+    display: block;
+    min-height: min(760px, calc(100vh - 56px));
+    overflow: hidden;
+}
+
+.auth-art,
+.auth-window {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    min-height: 0;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-art {
+    left: 0;
+    z-index: 1;
+    padding: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.auth-window {
+    left: 50%;
+    z-index: 2;
+    overflow: hidden;
+}
+
+#mode-signup:checked ~ .signup-card .auth-art {
+    transform: translateX(0);
+}
+
+#mode-signup:checked ~ .signup-card .auth-window {
+    transform: translateX(0);
+}
+
+#mode-signin:checked ~ .signup-card .auth-art {
+    transform: translateX(100%);
+}
+
+#mode-signin:checked ~ .signup-card .auth-window {
+    transform: translateX(-100%);
+}
+
+#mode-signup:checked ~ .signup-card .auth-track {
+    transform: translateX(0);
+}
+
+.art-tile {
+    position: relative;
+    isolation: isolate;
+    background: rgba(18, 24, 20, 0.88);
+}
+
+.art-tile.art-stat {
+    background: rgba(18, 24, 20, 0.88);
+}
+
+.art-photo--one::before,
+.art-photo--two::before,
+.art-photo--three::before,
+.art-photo--four::before {
+    content: none;
+    animation: none;
+}
+
+.art-image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    background-position: center;
+    background-size: cover;
+    filter: grayscale(100%) sepia(35%) hue-rotate(48deg) brightness(0.65);
+    transform: scale(1.04);
+    animation: showcaseImageA 16s infinite ease-in-out;
+    will-change: opacity, transform;
+}
+
+.art-image--a {
+    opacity: 1;
+}
+
+.art-image--b {
+    opacity: 0;
+    animation-name: showcaseImageB;
+}
+
+.art-tile:nth-child(1) .art-image--a { background-image: url("https://picsum.photos/900/700?random=10"); }
+.art-tile:nth-child(1) .art-image--b { background-image: url("https://picsum.photos/900/700?random=11"); }
+.art-tile:nth-child(2) .art-image--a { background-image: url("https://picsum.photos/900/700?random=12"); }
+.art-tile:nth-child(2) .art-image--b { background-image: url("https://picsum.photos/900/700?random=13"); }
+.art-tile:nth-child(3) .art-image--a { background-image: url("https://picsum.photos/900/700?random=14"); }
+.art-tile:nth-child(3) .art-image--b { background-image: url("https://picsum.photos/900/700?random=15"); }
+.art-tile:nth-child(4) .art-image--a { background-image: url("https://picsum.photos/900/700?random=16"); }
+.art-tile:nth-child(4) .art-image--b { background-image: url("https://picsum.photos/900/700?random=17"); }
+.art-tile:nth-child(5) .art-image--a { background-image: url("https://picsum.photos/900/700?random=18"); }
+.art-tile:nth-child(5) .art-image--b { background-image: url("https://picsum.photos/900/700?random=19"); }
+.art-tile:nth-child(6) .art-image--a { background-image: url("https://picsum.photos/900/700?random=20"); }
+.art-tile:nth-child(6) .art-image--b { background-image: url("https://picsum.photos/900/700?random=21"); }
+
+.art-tile:nth-child(2) .art-image { animation-delay: -2.6s; }
+.art-tile:nth-child(3) .art-image { animation-delay: -5.3s; }
+.art-tile:nth-child(4) .art-image { animation-delay: -8s; }
+.art-tile:nth-child(5) .art-image { animation-delay: -10.6s; }
+.art-tile:nth-child(6) .art-image { animation-delay: -13.3s; }
+
+.art-tile::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(11, 15, 12, 0.48), rgba(11, 15, 12, 0.78));
+    content: "";
+    pointer-events: none;
+}
+
+.art-stat strong,
+.art-stat .art-label {
+    position: relative;
+    z-index: 2;
+}
+
+.art-stat strong {
+    color: #c8f560;
+}
+
+.art-stat .art-label {
+    color: #e8e8de;
+}
+
+@keyframes showcaseImageA {
+    0%, 44%, 100% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+
+    50%, 94% {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes showcaseImageB {
+    0%, 44%, 100% {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    50%, 94% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@media (max-width: 900px) {
+    .signup-card {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    .auth-art,
+    .auth-window {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        transform: none !important;
+    }
+
+    .auth-art {
+        height: clamp(250px, 40vw, 350px);
+        flex: none;
+    }
+
+    .auth-window {
+        height: 760px;
+        min-height: 760px;
+        flex: none;
+    }
+
+    .auth-track {
+        min-height: 100%;
+    }
+}
+
 .size-options label {
     display: grid;
     min-height: 55px;
