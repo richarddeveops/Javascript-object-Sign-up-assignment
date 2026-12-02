@@ -1463,7 +1463,7 @@ input:not(.mode-toggle):focus {
     bottom: 0;
     width: 50%;
     min-height: 0;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1), box-shadow 1.15s ease-in-out;
 }
 
 .auth-art {
@@ -1472,6 +1472,7 @@ input:not(.mode-toggle):focus {
     padding: 18px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
+    transform-style: preserve-3d;
 }
 
 .auth-window {
@@ -1490,6 +1491,7 @@ input:not(.mode-toggle):focus {
 
 #mode-signin:checked ~ .signup-card .auth-art {
     transform: translateX(100%);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
 }
 
 #mode-signin:checked ~ .signup-card .auth-window {
@@ -1498,6 +1500,63 @@ input:not(.mode-toggle):focus {
 
 #mode-signup:checked ~ .signup-card .auth-track {
     transform: translateX(0);
+}
+
+.scene {
+    perspective: 1600px;
+}
+
+.auth-track {
+    transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.panel-heading,
+.name-fields,
+.signin-submit-form,
+.signup-extras,
+.signin-social {
+    transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+}
+
+.signup-submit {
+    transition: opacity 0.9s ease-out;
+}
+
+#mode-signup:checked ~ .signup-card .signup-heading,
+#mode-signup:checked ~ .signup-card .name-fields,
+#mode-signup:checked ~ .signup-card .signup-extras,
+#mode-signin:checked ~ .signup-card .signin-heading,
+#mode-signin:checked ~ .signup-card .signin-submit-form,
+#mode-signin:checked ~ .signup-card .signin-social {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+#mode-signup:checked ~ .signup-card .signup-submit {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#mode-signin:checked ~ .signup-card .signup-heading,
+#mode-signin:checked ~ .signup-card .name-fields,
+#mode-signin:checked ~ .signup-card .signup-extras {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-18px);
+}
+
+#mode-signin:checked ~ .signup-card .signup-submit {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#mode-signup:checked ~ .signup-card .signin-heading,
+#mode-signup:checked ~ .signup-card .signin-submit-form,
+#mode-signup:checked ~ .signup-card .signin-social {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(18px);
 }
 
 .art-tile {
@@ -1523,11 +1582,12 @@ input:not(.mode-toggle):focus {
     z-index: 0;
     inset: 0;
     display: block;
+    max-width: none;
     background-position: center;
     background-size: cover;
     filter: grayscale(100%) sepia(35%) hue-rotate(48deg) brightness(0.65);
     transform: scale(1.04);
-    animation: showcaseImageA 16s infinite ease-in-out;
+    animation: showcaseImageA 60s infinite ease-in-out;
     will-change: opacity, transform;
 }
 
@@ -1553,11 +1613,11 @@ input:not(.mode-toggle):focus {
 .art-tile:nth-child(6) .art-image--a { background-image: url("https://picsum.photos/900/700?random=20"); }
 .art-tile:nth-child(6) .art-image--b { background-image: url("https://picsum.photos/900/700?random=21"); }
 
-.art-tile:nth-child(2) .art-image { animation-delay: -2.6s; }
-.art-tile:nth-child(3) .art-image { animation-delay: -5.3s; }
-.art-tile:nth-child(4) .art-image { animation-delay: -8s; }
-.art-tile:nth-child(5) .art-image { animation-delay: -10.6s; }
-.art-tile:nth-child(6) .art-image { animation-delay: -13.3s; }
+.art-tile:nth-child(2) .art-image { animation-delay: -10s; }
+.art-tile:nth-child(3) .art-image { animation-delay: -20s; }
+.art-tile:nth-child(4) .art-image { animation-delay: -30s; }
+.art-tile:nth-child(5) .art-image { animation-delay: -40s; }
+.art-tile:nth-child(6) .art-image { animation-delay: -50s; }
 
 .art-tile::after {
     position: absolute;
@@ -1584,24 +1644,24 @@ input:not(.mode-toggle):focus {
 }
 
 @keyframes showcaseImageA {
-    0%, 44%, 100% {
+    0%, 45%, 100% {
         opacity: 1;
         transform: scale(1.04);
     }
 
-    50%, 94% {
+    50%, 95% {
         opacity: 0;
         transform: scale(1.1);
     }
 }
 
 @keyframes showcaseImageB {
-    0%, 44%, 100% {
+    0%, 45%, 100% {
         opacity: 0;
         transform: scale(1.1);
     }
 
-    50%, 94% {
+    50%, 95% {
         opacity: 1;
         transform: scale(1.04);
     }
