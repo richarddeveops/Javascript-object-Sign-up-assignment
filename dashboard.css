@@ -2297,8 +2297,16 @@ textarea:focus-visible {
 }
 
 .focus-meter span,
-.sprint-track span,
-.milestone progress::-webkit-progress-value,
+.sprint-track span {
+    background: linear-gradient(90deg, #93b947, #c8f560);
+    box-shadow: 0 0 14px rgba(200, 245, 96, 0.28);
+}
+
+.milestone progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #93b947, #c8f560);
+    box-shadow: 0 0 14px rgba(200, 245, 96, 0.28);
+}
+
 .milestone progress::-moz-progress-bar {
     background: linear-gradient(90deg, #93b947, #c8f560);
     box-shadow: 0 0 14px rgba(200, 245, 96, 0.28);
@@ -2332,7 +2340,10 @@ textarea:focus-visible {
 }
 
 .milestone:nth-child(2) progress::-webkit-progress-value,
-.milestone:nth-child(3) progress::-webkit-progress-value,
+.milestone:nth-child(3) progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #829c4a, #c8f560);
+}
+
 .milestone:nth-child(2) progress::-moz-progress-bar,
 .milestone:nth-child(3) progress::-moz-progress-bar {
     background: linear-gradient(90deg, #829c4a, #c8f560);
@@ -2989,39 +3000,6 @@ textarea:focus-visible {
     box-shadow: 0 2px 0 #799c32, 0 5px 14px rgba(200, 245, 96, 0.1);
 }
 
-.app-shell:has(#focus:target) .workspace-panel,
-.app-shell:has(#milestones:target) .workspace-panel,
-.app-shell:has(#showcase:target) .showcase-panel,
-.app-shell:has(#project-showcase:target) .showcase-panel,
-body:has(#case-study-atlas:target) .showcase-panel,
-body:has(#case-study-lumen:target) .showcase-panel,
-body:has(#case-study-fieldnotes:target) .showcase-panel {
-    display: block;
-}
-
-.app-shell:has(#focus:target) .showcase-panel,
-.app-shell:has(#milestones:target) .showcase-panel,
-.app-shell:has(#showcase:target) .workspace-panel,
-.app-shell:has(#project-showcase:target) .workspace-panel,
-body:has(#case-study-atlas:target) .workspace-panel,
-body:has(#case-study-lumen:target) .workspace-panel,
-body:has(#case-study-fieldnotes:target) .workspace-panel {
-    display: none;
-}
-
-.app-shell:has(#focus:target) .view-switcher label[for="view-workspace"],
-.app-shell:has(#milestones:target) .view-switcher label[for="view-workspace"],
-.app-shell:has(#showcase:target) .view-switcher label[for="view-showcase"],
-.app-shell:has(#project-showcase:target) .view-switcher label[for="view-showcase"],
-body:has(#case-study-atlas:target) .view-switcher label[for="view-showcase"],
-body:has(#case-study-lumen:target) .view-switcher label[for="view-showcase"],
-body:has(#case-study-fieldnotes:target) .view-switcher label[for="view-showcase"] {
-    border-color: rgba(200, 245, 96, 0.34);
-    color: #0b0f0c;
-    background: var(--lime);
-    box-shadow: 0 5px 22px rgba(200, 245, 96, 0.13);
-}
-
 @media (max-width: 1100px) {
     .app-shell {
         padding-right: 32px;
@@ -3150,8 +3128,14 @@ body:has(#case-study-fieldnotes:target) .view-switcher label[for="view-showcase"
     .geometry-orbit,
     .geometry-cube,
     .sprint-track span,
-    .availability-pulse,
-    .milestone progress::-webkit-progress-value,
+    .availability-pulse {
+        animation: none;
+    }
+
+    .milestone progress::-webkit-progress-value {
+        animation: none;
+    }
+
     .milestone progress::-moz-progress-bar {
         animation: none;
     }
