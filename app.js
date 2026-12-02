@@ -1,6 +1,7 @@
 let userInfo = JSON.parse(localStorage.getItem('info'))|| []
 
 const signUp = () => {
+  let errorMsg = document.getElementById('errorMsg');
   let firstName = document.getElementById("firstName").value.trim();
   let lastName = document.getElementById("lastName").value.trim();
   let email = document.getElementById("email").value.trim();
@@ -26,16 +27,15 @@ const signUp = () => {
       document.getElementById('lastName').value = ''
       document.getElementById('email').value = ''
       document.getElementById('password').value = ''
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 5000);
     }
-    setTimeout(() => {
-      window.location.href = "signin.html";
-    }, 5000);
-    }
-
-
+  }
 }
 
 const displayUser =() =>{
+  if (!document.getElementById('display')) return;
   document.getElementById('display').innerHTML = ''
   for (let index = 0; index < userInfo.length; index++) {
     const element = userInfo[index];
@@ -48,7 +48,6 @@ const displayUser =() =>{
     </article>`
   }
 }
-
 
 const deleteButton=(index)=>{
   let check = confirm('Are you sure you want to delete?')
