@@ -72,27 +72,19 @@ body {
 }
 
 .art-photo--one {
-    background-image:
-        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
-        url("https://picsum.photos/id/0/900/1100");
+    background-color: #1d2c32;
 }
 
 .art-photo--two {
-    background-image:
-        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
-        url("https://picsum.photos/id/1/900/1100");
+    background-color: #1a282e;
 }
 
 .art-photo--three {
-    background-image:
-        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
-        url("https://picsum.photos/id/2/900/1100");
+    background-color: #202f36;
 }
 
 .art-photo--four {
-    background-image:
-        linear-gradient(rgba(7, 13, 16, 0.12), rgba(7, 13, 16, 0.12)),
-        url("https://picsum.photos/id/3/900/1100");
+    background-color: #1a282e;
 }
 
 .art-stat {
