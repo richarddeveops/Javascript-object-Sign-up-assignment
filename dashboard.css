@@ -3156,3 +3156,136 @@ textarea:focus-visible {
         transform: none;
     }
 }
+
+body {
+    background: transparent;
+}
+
+.bg-slideshow {
+    position: fixed;
+    z-index: -2;
+    inset: 0;
+    overflow: hidden;
+    background-color: #0b0f0c;
+    pointer-events: none;
+}
+
+.bg-slide {
+    position: absolute;
+    z-index: 0;
+    inset: -3%;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.05);
+    animation: bgCrossfade 32s infinite ease-in-out;
+    animation-fill-mode: both;
+    will-change: opacity, transform;
+}
+
+.bg-slide:nth-child(1) {
+    background-image: url("https://picsum.photos/1920/1080?random=1");
+    animation-delay: 0s;
+}
+
+.bg-slide:nth-child(2) {
+    background-image: url("https://picsum.photos/1920/1080?random=2");
+    animation-delay: 8s;
+}
+
+.bg-slide:nth-child(3) {
+    background-image: url("https://picsum.photos/1920/1080?random=3");
+    animation-delay: 16s;
+}
+
+.bg-slide:nth-child(4) {
+    background-image: url("https://picsum.photos/1920/1080?random=4");
+    animation-delay: 24s;
+}
+
+.bg-slideshow::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 15, 12, 0.78) 0%,
+        rgba(11, 15, 12, 0.88) 52%,
+        rgba(11, 15, 12, 0.94) 100%
+    );
+    content: "";
+}
+
+@keyframes bgCrossfade {
+    0% {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    3% {
+        opacity: 1;
+    }
+
+    22% {
+        opacity: 1;
+        transform: scale(1.09);
+    }
+
+    28% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+.topbar,
+.glass-card,
+.project-face,
+.contact-section,
+.studio-popover,
+.contact-form {
+    border-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(18, 24, 20, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.topbar {
+    background: rgba(18, 24, 20, 0.78);
+}
+
+.project-face-back {
+    background:
+        radial-gradient(circle at 100% 0, rgba(200, 245, 96, 0.1), transparent 42%),
+        linear-gradient(145deg, rgba(28, 38, 27, 0.78), rgba(18, 24, 20, 0.78));
+}
+
+.contact-section {
+    background:
+        radial-gradient(ellipse at 0 0, rgba(200, 245, 96, 0.08), transparent 42%),
+        rgba(18, 24, 20, 0.78);
+}
+
+.studio-popover {
+    background: rgba(18, 24, 20, 0.78);
+}
+
+.contact-form {
+    background: rgba(18, 24, 20, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-slide {
+        animation: none;
+        opacity: 0;
+        transform: none;
+    }
+
+    .bg-slide:first-child {
+        opacity: 1;
+    }
+}
